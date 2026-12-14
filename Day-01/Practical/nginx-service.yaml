@@ -1,0 +1,15 @@
+# Day 01: cluster-internal service, accessed locally via kubectl port-forward.
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+  namespace: k8s-day01
+spec:
+  type: ClusterIP
+  selector:
+    app: nginx
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
