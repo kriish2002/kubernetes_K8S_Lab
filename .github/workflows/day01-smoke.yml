@@ -1,0 +1,28 @@
+name: Day 01 Kubernetes smoke test
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+      - name: Deploy lab and verify service
+        run: |
+          set -euo pipefail
+          kubectl apply -f Day-01/Practical/nginx-deployment.yaml
+          kubectl apply -f Day-01/Practical/nginx-service.yaml
+          kubectl -n k8s-day01 rollout status deployment/nginx --timeout=120s
+          kubectl -n k8s-day01 port-forward service/nginx 8080:80 > /tmp/nginx-forward.log 2>&1 &
+          forward_pid=$!
+          trap 'kill "$forward_pid" 2>/dev/null || true' EXIT
+          curl --fail --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8080/
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          kubectl -n k8s-day01 get pods,svc,events -o wide || true
+          cat /tmp/nginx-forward.log || true
