@@ -13,6 +13,8 @@ metadata:
     app: nginx
 spec:
   replicas: 2
+  progressDeadlineSeconds: 120
+  revisionHistoryLimit: 3
   selector:
     matchLabels:
       app: nginx
@@ -33,6 +35,13 @@ spec:
               port: http
             initialDelaySeconds: 2
             periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 2
           resources:
             requests:
               cpu: 25m
