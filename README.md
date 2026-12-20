@@ -2,7 +2,7 @@
 
 Learn Kubernetes from scratch through **20 daily labs**. Each day contains easy Hinglish notes, working manifests, explained commands, troubleshooting, and interview Q&A.
 
-> **Current progress:** Day 01 — Kubernetes fundamentals, architecture and first Nginx deployment.
+> **Available labs:** Day 01 — Kubernetes fundamentals; Day 02 — local cluster and kubectl context.
 
 ## Learning roadmap
 
@@ -30,6 +30,10 @@ Includes:
 - [Nginx Service YAML](Day-01/Practical/nginx-service.yaml)
 - [Troubleshooting guide](Day-01/Troubleshooting.md)
 - [Interview Q&A](Day-01/Interview-QA.md)
+
+## Day 02 — Local cluster and kubectl
+
+**[Open Day 02 lab](Day-02/README.md)** — read-only cluster inspection and context safety.
 
 ### Prerequisites
 
