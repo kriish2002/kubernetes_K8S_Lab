@@ -2,7 +2,7 @@
 
 Learn Kubernetes from scratch through **20 daily labs**. Each day contains easy Hinglish notes, working manifests, explained commands, troubleshooting, and interview Q&A.
 
-> **Available labs:** Day 01 — Kubernetes fundamentals; Day 02 — local cluster and kubectl context.
+> **Available labs:** Day 01 — Kubernetes fundamentals; Day 02 — local cluster and kubectl context; Day 03 — Pods and YAML.
 
 ## Learning roadmap
 
@@ -34,6 +34,10 @@ Includes:
 ## Day 02 — Local cluster and kubectl
 
 **[Open Day 02 lab](Day-02/README.md)** — read-only cluster inspection and context safety.
+
+## Day 03 — Pods and YAML
+
+**[Open Day 03 lab](Day-03/README.md)** — standalone Pod, readiness, logs and safe cleanup.
 
 ### Prerequisites
 
