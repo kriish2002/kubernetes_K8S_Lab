@@ -25,6 +25,12 @@ jobs:
           curl --fail --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8080/
       - name: Verify Day 02 read-only inspection
         run: bash Day-02/inspect-kind.sh kind-k8s-day01
+      - name: Verify Day 02 context safety guard
+        run: |
+          set -euo pipefail
+          status=0
+          bash Day-02/inspect-kind.sh not-a-lab-context || status=$?
+          test "$status" -eq 2
       - name: Diagnostics on failure
         if: failure()
         run: |
